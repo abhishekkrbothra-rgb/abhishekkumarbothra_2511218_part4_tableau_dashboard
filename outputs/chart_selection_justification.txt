@@ -1,0 +1,135 @@
+Chart Selection Justification & Design Principles (Task 6)
+
+This document details the analytical framework, technical configurations, and visualization design principles applied to the Executive Performance Dashboard to ensure professional clarity and support strategic decision-making.
+
+---
+
+Executive Grid & Visual Hierarchy
+
+The dashboard layout follows an international Z-pattern reading configuration, dividing information into three clear zones:
+1. **The Summary Layer (KPI Banner)**: Placed at the absolute top of the canvas to establish an immediate high-level baseline for critical macro-metrics.
+2. **The Catalyst Layer (Trends & Maps)**: Positioned in the middle row to give context to time-series performance and geographic variance.
+3. **The Diagnostic Layer (Breakdowns & Correlations)**: Arranged across the bottom row to isolate root causes, examine pricing strategies, and flag operational risks.
+
+---
+
+Detailed Sheet Justifications & Principles Applied
+
+1. Sales Trend View
+* **Core Business Question**: How are gross sales changing, expanding, or contracting over time?
+* **Selected Chart Type**: Continuous Line Chart
+* **Field Mapping**: `Order Date` (Truncated to Month/Year continuous format) on Columns; `SUM(Sales)` on Rows.
+* **Design Principle Applied**: **Temporal Continuity**. Time-series data is kept continuous to accurately track cyclical macro-trends.
+* **Pitfall Avoided**: Avoided a bar chart for an extensive multi-month timeline, which creates visual noise and disrupts trends.
+
+2. Regional Performance View
+* **Core Business Question**: Which geographic territories drive our primary revenue and absolute profitability?
+* **Selected Chart Type**: Choropleth Filled Map
+* **Field Mapping**: `State` and `City` spatial dimensions; `SUM(Sales)` mapped to color intensity; `SUM(Profit)` mapped to Tooltips.
+* **Design Principle Applied**: **Spatial Proximity**. Shading entire geographic boundaries allows executives to spot regional patterns instantly.
+* **Pitfall Avoided**: Avoided dense cross-tabulations, which force users to hunt through cells for geographical insights.
+
+3. Category & Sub-Category Profitability View
+* **Core Business Question**: Which product lines drive healthy margins versus creating severe bottom-line losses?
+* **Selected Chart Type**: Sorted Nested Horizontal Bar Chart
+* **Field Mapping**: `Category` and `Sub-Category` on Rows; `SUM(Profit)` on Columns; Calculated `[Profit Margin]` on Color.
+* **Design Principle Applied**: **Stark Semantic Color and Explicit Sorting**. Arranging categories from highest to lowest margin creates an immediate hierarchy, paired with a Red-Green Diverging color palette.
+* **Pitfall Avoided**: Avoided multi-slice pie charts or packed treemaps, which make small negative variances or exact losses very difficult to distinguish.
+
+4. Customer Segment View
+* **Core Business Question**: How does sales market share distribute across client segments, and what is the basket efficiency of each?
+* **Selected Chart Type**: Horizontal Segment Bar Chart with Data Labels
+* **Field Mapping**: `Customer Segment` on Rows; `SUM(Sales)` on Columns; Custom Calculated `[Average Order Value]` (AOV) on Labels.
+* **Design Principle Applied**: **High Data-Ink Ratio**. Labels are printed directly on the marks to keep the visual clean.
+* **Pitfall Avoided**: Avoided leaving the chart unlabelled, which would force users to scan down to the horizontal axis to approximate values.
+
+5. Shipping Performance View
+* **Core Business Question**: Which distribution logistics channels are meeting SLAs, and where do carrier delays occur?
+* **Selected Chart Type**: Highlight Table Matrix Breakdown
+* **Field Mapping**: `Ship Mode` on Rows; Calculated `[Shipping Delay Bucket]` on Columns; `CNTD(Order Id)` on Text and Color marks.
+* **Design Principle Applied**: **Cross-Tabulation Formatting**. Shaded cell backgrounds allow operations teams to scan performance across two distinct variables instantly.
+* **Pitfall Avoided**: Avoided stacked bar charts, which can make comparing internal segment lengths difficult because the baseline shifts.
+
+6. Discount vs. Profit Matrix
+* **Core Business Question**: Are aggressive sales discounts driving real incremental profit or causing severe margin erosion?
+* **Selected Chart Type**: Unaggregated Scatter Plot with Linear Trend Analysis
+* **Field Mapping**: `Discount` on Columns ($X$-Axis); `Profit` on Rows ($Y$-Axis); `Category` on Color.
+* **Design Principle Applied**: **Granular Distribution**. Un-aggregating individual transactions displays the exact spread and trend of product margin behavior.
+* **Pitfall Avoided**: Avoided taking a simple average of discounts, which hides wide variations in individual orders.
+
+7. Return Analysis View
+* **Core Business Question**: Where do our highest reverse-logistics risks sit across our product catalog?
+* **Selected Chart Type**: Risk-Targeted Horizontal Bar Chart
+* **Field Mapping**: `Category` on Rows; Custom Calculated `[Return Rate]` on Columns and Color marks.
+* **Design Principle Applied**: **Alerting Visual Context**. Isolating risk metrics into a focused horizontal layout draws the viewer's eye straight to operational exceptions.
+* **Pitfall Avoided**: Avoided 3D chart elements or excessive color shifts, which distort the true variance between metrics.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Chart Selection Justification & Design Principles (Task 10)
+
+This technical document details the analytical framework, field mapping configurations, and visualization design principles applied to the Executive Performance Dashboard.
+
+---
+
+1. Sales Trend View
+* **Question Answered**: How are company sales changing, expanding, or contracting over time?
+* **Chart Appropriateness**: A continuous line chart is ideal for time-series analysis because it naturally connects data points sequentially, making patterns, cycles, and seasonal spikes easy to identify.
+* **Field Mapping**:
+  * **Columns**: `Order Date` (Truncated to Month/Year continuous format)
+  * **Rows**: `SUM(Sales)`
+  * **Filters**: `Region`, `Category`, and `Customer Segment`
+* **Design Principle Applied**: **Temporal Continuity**. Maintaining a continuous chronological baseline across the horizontal axis prevents data fragmentation.
+* **Mistake Avoided**: Avoided using a bar chart for a multi-month timeline, which creates severe visual clutter and masks the smooth trajectory of macro-demand trends.
+
+2. Regional Performance View
+* **Question Answered**: Which geographic territories drive our primary revenue and absolute profitability?
+* **Chart Appropriateness**: A choropleth (filled) map allows executives to instantly associate performance metrics with spatial dimensions, leveraging built-in geographical context.
+* **Field Mapping**:
+  * **Geographic Dimensions**: `State` and `City` spatial elements mapped to the canvas
+  * **Color Marks**: `SUM(Sales)` mapped to a clean sequential color gradient
+  * **Tooltip Marks**: `SUM(Profit)` and calculated `[Profit Margin]`
+  * **Interaction Filter**: Formatted as a dynamic action filter ("Use as Filter") to control the entire dashboard layout
+* **Design Principle Applied**: **Spatial Proximity**. Shading geographic boundaries ensures that high-performing or underperforming zones are identified at a single glance.
+* **Mistake Avoided**: Avoided using a dense, text-heavy cross-tabulation table, which forces executives to manually hunt down values across rows and columns.
+
+3. Category & Sub-Category Profitability View
+* **Question Answered**: Which product lines drive healthy operating margins versus creating severe bottom-line losses?
+* **Chart Appropriateness**: A horizontal nested bar chart allows for a clean hierarchical breakdown of categories and sub-categories, providing plenty of room for long text descriptions along the vertical axis without truncation.
+* **Field Mapping**:
+  * **Rows**: `Category` ,`Sub-Category` (Nested structural hierarchy)
+  * **Columns**: `SUM(Profit)`
+  * **Color Marks**: Custom calculated field `[Profit Margin]` mapped to a stark **Red-Green Diverging** palette
+* **Design Principle Applied**: **Stark Semantic Color and Explicit Sorting**. Arranging bars from highest to lowest margin creates an immediate visual hierarchy, paired with standard colors (Red for losses, Green for profit).
+* **Mistake Avoided**: Avoided using multi-slice pie charts or packed treemaps, which make small negative variances or exact losses very difficult to distinguish.
+
+4. Customer Segment View
+* **Question Answered**: How does sales market share distribute across client segments, and what is the basket efficiency of each?
+* **Chart Appropriateness**: A horizontal bar chart allows for quick length comparisons across the three main segments, keeping the visual simple and clear.
+* **Field Mapping**:
+  * **Rows**: `Customer Segment` (Consumer, Corporate, Home Office)
+  * **Columns**: `SUM(Sales)`
+  * **Label Marks**: Custom calculated field `[Average Order Value]` (AOV) forced to render as text on the end of each bar mark
+* **Design Principle Applied**: **High Data-Ink Ratio**. Placing explicit value summaries directly onto the bar ends reduces clutter by making axis lines redundant.
+* **Mistake Avoided**: Avoided leaving the chart unlabelled, which would force users to constantly scan down to the horizontal baseline axis to approximate values.
+
+5. Shipping Performance View
+* **Question Answered**: Which distribution logistics channels are meeting SLAs, and where do carrier delays occur?
+* **Chart Appropriateness**: A highlight table matrix allows for cross-tabulation across two distinct categorical variables simultaneously, acting as a clean heat map.
+* **Field Mapping**:
+  * **Rows**: `Ship Mode`
+  * **Columns**: Calculated field `[Shipping Delay Bucket]`
+  * **Text/Color Marks**: `CNTD(Order Id)` mapped to cell text and a single-hue saturation intensity gradient, with the Marks card dropdown explicitly set to **Square**
+* **Design Principle Applied**: **Shading Saturation**. Using a single color's intensity draws attention to the cells with the highest order volume bottlenecks without adding distracting colors.
+* **Mistake Avoided**: Avoided using stacked bar charts, which can make comparing internal segment lengths difficult because the baseline shifts.
+
+6. Discount vs. Profit Matrix
+* **Question Answered**: Are aggressive sales discounts driving real incremental profit or causing severe margin erosion?
+* **Chart Appropriateness**: An unaggregated scatter plot is the definitive chart type for showing correlation and distribution trends between two continuous numerical measures.
+* **Field Mapping**:
+  * **Columns**: `Discount` (Expressed as a custom percentage scale)
+  * **Rows **: `Profit` (Raw currency metrics)
+  * **Color Marks**: `Category` to detect changes across different product sectors
+* **Trend Analysis**: Fitted with an ordinary linear trend line to establish directional trajectory
+* **Design Principle Applied**: **Granular Distribution**. Un-aggregating individual transactions displays the exact spread and trend of product margin behavior.
+* **Mistake Avoided**: Avoided taking a simple average of discounts on a bar chart, which hides the wide variation in individual orders and obscures margin degradation.
